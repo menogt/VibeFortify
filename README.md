@@ -1,9 +1,13 @@
-# VibeFortify
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/logo-light.svg">
+  <img alt="VibeFortify - Backend Security Architecture" src="./assets/logo-light.svg" width="430">
+</picture>
 
 **Production-grade backend security skills, hardening blueprints, and OWASP audit workflows for AI coding agents.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Release](https://img.shields.io/badge/Release-v1.0.0-111827.svg)](https://github.com/menogt/VibeFortify/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/badge/Release-v1.0.1-111827.svg)](https://github.com/menogt/VibeFortify/releases/tag/v1.0.1)
 [![Validate](https://github.com/menogt/VibeFortify/actions/workflows/validate.yml/badge.svg)](https://github.com/menogt/VibeFortify/actions/workflows/validate.yml)
 [![Skills: 2](https://img.shields.io/badge/Agent_Skills-2-10b981.svg)](#skills-included)
 [![OWASP Aligned](https://img.shields.io/badge/OWASP-Top_10_%2B_API_Top_10-6366f1.svg)](#skills-included)
@@ -93,6 +97,10 @@ VibeFortify/
 │   ├── ISSUE_TEMPLATE/
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows/validate.yml
+├── assets/
+│   ├── logo-dark.svg
+│   ├── logo-light.svg
+│   └── logo-mark.svg
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE

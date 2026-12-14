@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 112" width="430" height="112" role="img" aria-label="VibeFortify - Backend Security Architecture">
+  <title>VibeFortify</title>
+  <g transform="translate(8, 16)">
+    <!-- Outer fortified bastion perimeter -->
+    <path
+      d="M8 10 H26 V22 H20 V41 L40 58 L60 41 V22 H54 V10 H72 V46 L40 74 L8 46 Z"
+      fill="#F8FAFC"
+    />
+    <!-- Gate lock lintel -->
+    <rect x="31" y="10" width="18" height="8" fill="#EF4444" />
+    <!-- Inner V-keystone core -->
+    <path
+      d="M26 24 H34 L40 35 L46 24 H54 V36 L40 49 L26 36 Z"
+      fill="#EF4444"
+    />
+  </g>
+  <text
+    x="112"
+    y="63"
+    fill="#F8FAFC"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-size="42"
+    letter-spacing="-1.2"
+  ><tspan font-weight="500">Vibe</tspan><tspan font-weight="800">Fortify</tspan></text>
+  <text
+    x="114"
+    y="87"
+    fill="#94A3B8"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    font-size="11.5"
+    font-weight="600"
+    letter-spacing="2.2"
+  >BACKEND SECURITY ARCHITECTURE</text>
+</svg>
