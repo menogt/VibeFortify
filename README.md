@@ -12,9 +12,23 @@
 [![Skills: 2](https://img.shields.io/badge/Agent_Skills-2-10b981.svg)](#skills-included)
 [![OWASP Aligned](https://img.shields.io/badge/OWASP-Top_10_%2B_API_Top_10-6366f1.svg)](#skills-included)
 
-AI coding tools let you ship backends in hours—and routinely introduce the same high-severity vulnerabilities by default: JWTs in `localStorage`, missing object-level authorization (BOLA/IDOR), recursive or bypassable RLS policies, spoofable `X-Forwarded-For` rate limits, unbounded S3 presigned uploads, and unguarded SSRF fetches.
+AI coding tools let you ship backends in hours, and routinely introduce the same high-severity vulnerabilities by default: JWTs in `localStorage`, missing object-level authorization (BOLA/IDOR), recursive or bypassable RLS policies, spoofable `X-Forwarded-For` rate limits, unbounded S3 presigned uploads, and unguarded SSRF fetches.
 
 **VibeFortify** gives your AI agent progressive-disclosure security skills backed by strict TypeScript and PostgreSQL reference implementations, so it builds hardened backends by default and audits existing codebases before you deploy.
+
+---
+
+## Before vs. After (What VibeFortify Fixes)
+
+Without explicit security constraints, AI assistants frequently ship subtle vulnerabilities that pass basic testing but fail in production:
+
+| Default AI Output (Vulnerable) | With VibeFortify Installed (Hardened) |
+| :--- | :--- |
+| Stores JWTs in `localStorage` (one XSS = full account takeover) | Host-only `__Host-` `HttpOnly` cookies + `Origin`/`Sec-Fetch-Site` CSRF checks |
+| Queries `WHERE id = req.params.id` (any user reads/edits anyone's data) | Scopes every query by verified session `userId`/`orgId` (`BOLA/IDOR` defense) |
+| Reads `req.headers['x-forwarded-for']` for rate limits (bypassed in 1 header) | Uses `req.ip` + configured `trust proxy` + atomic Redis sliding window |
+| Checks `SELECT 1 FROM users` inside a `users` RLS policy (`42P17` crash) | Uses non-recursive `SECURITY DEFINER` helper + column-level `role` locks |
+| Signs S3 PUT URLs without size bounds (1 KB check → 5 GB OOM attack) | Presigned POST `content-length-range` + `HeadObject` + magic bytes + Sharp |
 
 ---
 
@@ -100,7 +114,8 @@ VibeFortify/
 ├── assets/
 │   ├── logo-dark.svg
 │   ├── logo-light.svg
-│   └── logo-mark.svg
+│   ├── logo-mark.svg
+│   └── social-preview.png
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE
