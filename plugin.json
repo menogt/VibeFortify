@@ -1,0 +1,14 @@
+{
+  "name": "vibefortify",
+  "description": "Production-grade backend security architecture, hardening blueprints, and OWASP security audit skills for AI-assisted developers.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Menaka Sahan Perera",
+    "url": "https://github.com/menogt"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/menogt/VibeFortify"
+  },
+  "homepage": "https://github.com/menogt/VibeFortify"
+}
