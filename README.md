@@ -3,6 +3,8 @@
 **Production-grade backend security skills, hardening blueprints, and OWASP audit workflows for AI coding agents.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-111827.svg)](https://github.com/menogt/VibeFortify/releases/tag/v1.0.0)
+[![Validate](https://github.com/menogt/VibeFortify/actions/workflows/validate.yml/badge.svg)](https://github.com/menogt/VibeFortify/actions/workflows/validate.yml)
 [![Skills: 2](https://img.shields.io/badge/Agent_Skills-2-10b981.svg)](#skills-included)
 [![OWASP Aligned](https://img.shields.io/badge/OWASP-Top_10_%2B_API_Top_10-6366f1.svg)](#skills-included)
 
@@ -87,8 +89,15 @@ Once installed, prompt your agent naturally:
 
 ```text
 VibeFortify/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── workflows/validate.yml
+├── CHANGELOG.md
+├── CONTRIBUTING.md
 ├── LICENSE
 ├── README.md
+├── SECURITY.md
 ├── plugin.json
 └── skills/
     ├── vibefortify-backend/
@@ -108,6 +117,14 @@ VibeFortify/
             ├── checklists.md
             └── security-testing.md
 ```
+
+---
+
+## Contributing, Security & Releases
+
+- **Changelog:** See [CHANGELOG.md](./CHANGELOG.md) for release notes and version history.
+- **Contributing:** PRs for new framework adapters, hardening rules, or security checks are welcome—see [CONTRIBUTING.md](./CONTRIBUTING.md).
+- **Security Policy:** Found a flaw in a reference pattern? See [SECURITY.md](./SECURITY.md) for responsible disclosure.
 
 ---
 

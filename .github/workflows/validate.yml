@@ -1,0 +1,48 @@
+name: Validate VibeFortify Repo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate plugin.json and skill frontmatter
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib, re, sys
+
+          root = pathlib.Path(".")
+          plugin = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
+          assert plugin.get("name") == "vibefortify", "plugin.json name mismatch"
+
+          skills = list((root / "skills").glob("*/SKILL.md"))
+          assert len(skills) >= 2, "Expected at least 2 SKILL.md files"
+
+          for skill in skills:
+              text = skill.read_text(encoding="utf-8")
+              assert text.startswith("---\n"), f"{skill}: missing YAML frontmatter"
+              fm = text.split("---\n", 2)[1]
+              assert re.search(r"^name:\s+[a-z0-9-]+$", fm, re.M), f"{skill}: invalid name"
+              assert re.search(r"^description:\s+", fm, re.M), f"{skill}: missing description"
+
+          errors = []
+          for md in root.rglob("*.md"):
+              content = md.read_text(encoding="utf-8")
+              for m in re.finditer(r"\]\((\./[^)#]+)\)", content):
+                  target = (md.parent / m.group(1)).resolve()
+                  if not target.exists():
+                      errors.append(f"{md}: broken link {m.group(1)}")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+
+          print(f"Validated {len(skills)} skills and all markdown links successfully.")
+          EOF
